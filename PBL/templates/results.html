@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Memory Management Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <div class="container">
+        <h1>Simulation Results</h1>
+        
+        <div class="results-container">
+            <div class="result-card">
+                <h2>Traditional Algorithm: {{ trad_result.algorithm }}</h2>
+                <p>Page Faults: {{ trad_result.page_faults }}</p>
+                <p>Page Fault Rate: {{ "%.2f"|format(trad_result.fault_rate) }}%</p>
+                
+                <h3>Execution Steps:</h3>
+                <table class="steps-table">
+                    <tr>
+                        <th>Step</th>
+                        <th>Page</th>
+                        <th>Memory State</th>
+                        <th>Fault</th>
+                    </tr>
+                    {% for step in trad_result.steps %}
+                    <tr>
+                        <td>{{ step.step }}</td>
+                        <td>{{ step.page }}</td>
+                        <td>{{ step.memory_state }}</td>
+                        <td>{{ "Yes" if step.fault else "No" }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            
+            <div class="result-card">
+                <h2>AI Prediction</h2>
+                <p>Model Accuracy: {{ "%.2f"|format(ai_result.accuracy) }}%</p>
+                <p>Predicted Page Faults: {{ ai_result.page_faults }}</p>
+                <p>Predicted Fault Rate: {{ "%.2f"|format(ai_result.fault_rate) }}%</p>
+                
+                <h3>Predicted Faults:</h3>
+                <div class="chart-container">
+                    <img src="data:image/png;base64,{{ comparison_chart }}" alt="Comparison Chart">
+                </div>
+            </div>
+        </div>
+        
+        <a href="/" class="btn">Back to Simulator</a>
+    </div>
+</body>
+</html>
